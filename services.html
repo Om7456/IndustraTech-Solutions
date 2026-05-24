@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Industrial Company | Hero Section</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<style>
+ * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* ==== Header Styles ==== */
+#header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #0a0f24;
+  color: #fff;
+  z-index: 1000;
+  transition: all 0.4s ease;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+#header.scrolled {
+  background: #ffffff;
+  color: #0a0f24;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+#header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 10%;
+  transition: all 0.4s ease;
+}
+.logo {
+  font-family: 'Poppins', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 1px;
+}
+.logo span {
+  color: #00b4d8;
+}
+#header.scrolled .logo {
+  color: #0a0f24;
+}
+#header.scrolled .logo span {
+  color: #0077b6;
+}
+
+/* ==== Navigation ==== */
+.nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+.nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+.nav ul li a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background: #00b4d8;
+  transition: 0.3s ease;
+}
+.nav ul li a:hover::after,
+.nav ul li a.active::after {
+  width: 100%;
+}
+#header.scrolled .nav ul li a {
+  color: #0a0f24;
+}
+
+/* ==== Mobile Menu ==== */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 6px;
+}
+.menu-toggle span {
+  width: 25px;
+  height: 3px;
+  background: #fff;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+#header.scrolled .menu-toggle span {
+  background: #0a0f24;
+}
+
+/* ==== Responsive ==== */
+@media (max-width: 900px) {
+  .nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: #0a0f24;
+    width: 220px;
+    height: 0;
+    overflow: hidden;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.4s ease;
+  }
+  .nav.open {
+    height:186px;
+    padding: 15px 50px;;
+  }
+  .nav ul {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .menu-toggle {
+    display: flex;
+  }
+  .menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translateY(8px);
+  }
+  .menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translateY(-8px);
+  }
+}
+ 
+/* Un-Compromised Quality */
+/* Section Styling */
+.quality-section {
+  background: #eaf3fb;
+  padding: 60px 20px;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Top bar */
+.top-bar {
+  background: #0b4b82;
+  color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.top-bar h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.inquiry-btn {
+  background: #fff;
+  color: #0b4b82;
+  padding: 10px 20px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.inquiry-btn:hover {
+  background: #f4d03f;
+  color: #000;
+}
+
+/* Product categories */
+.product-category {
+  margin: 40px 0;
+}
+
+.product-category h3 {
+  color: #0b4b82;
+  font-size: 1.6rem;
+  margin-bottom: 25px;
+  font-weight: 700;
+}
+
+.product-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+/* Product card */
+.product-card {
+  background: #fff;
+  border: 2px solid #0b4b82;
+  border-radius: 5px;
+  overflow: hidden;
+  width: 250px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.product-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.product-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .top-bar {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+
+  .product-card {
+    width: 90%;
+  }
+
+  .product-category h3 {
+    font-size: 1.4rem;
+  }
+}
+
+
+/* ===== Footer Styling ===== */
+.footer {
+  background: #0a0a23;
+  color: #ccc;
+  padding: 70px 0 20px;
+  font-family: 'Poppins', sans-serif;
+}
+.footer .container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+}
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 40px;
+  margin-bottom: 30px;
+}
+
+/* Logo & About */
+.footer-col h2.logo {
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+}
+.footer-col h2.logo span {
+  color: #00b4d8;
+}
+.footer-col p {
+  margin-top: 15px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #aaa;
+}
+
+/* Social Icons */
+.social-links {
+  margin-top: 15px;
+}
+.social-links a {
+  display: inline-block;
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
+  border-radius: 50%;
+  background: #0077b6;
+  color: #fff;
+  margin-right: 8px;
+  text-align: center;
+  transition: 0.3s ease;
+}
+.social-links a:hover {
+  background: #00b4d8;
+  transform: translateY(-3px);
+}
+
+/* Links */
+.footer-col h4 {
+  font-size: 18px;
+  color: #fff;
+  margin-bottom: 20px;
+  font-weight: 600;
+  position: relative;
+}
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+.footer-col ul li {
+  margin: 10px 0;
+}
+.footer-col ul li a {
+  color: #ccc;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+.footer-col ul li a:hover {
+  color: #00b4d8;
+  padding-left: 5px;
+}
+/* ===== Services Hero Section ===== */
+.services-hero {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    background: url('https://img.freepik.com/free-vector/background-realistic-abstract-technology-particle_23-2148431735.jpg?semt=ais_hybrid&w=740&q=80') center/cover no-repeat;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* background: rgba(10,15,36,0.75); */
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.hero-title {
+    font-size: 3rem;
+    color: #ffb400;
+    margin-bottom: 20px;
+    opacity: 0;
+    transform: translateY(-20px);
+    animation: slideFade 1s forwards;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: #ccc;
+    margin-bottom: 30px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: slideFade 1s 0.5s forwards;
+}
+
+.hero-btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background: #ffb400;
+    color: #0a0f24;
+    font-weight: 600;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: slideFade 1s 1s forwards;
+}
+
+.hero-btn:hover {
+    background: #ffd666;
+}
+
+/* ===== Hero Animation ===== */
+@keyframes slideFade {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+}
+ 
+
+</style>
+
+<body>
+
+<!-- ===== Header Start ===== -->
+<header id="header">
+  <div class="container">
+    <h1 class="logo">Industra<span>Tech</span></h1>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav-menu">
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="About.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Mobile Menu Icon -->
+    <div class="menu-toggle" id="menu-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</header>
+<!-- ===== Header End ===== -->
+<br>
+<br>
+
+
+<!-- ===== Services Hero Section Start ===== -->
+<section class="services-hero">
+    <!-- Overlay -->
+    <div class="hero-overlay"></div>
+
+    <!-- Content -->
+    <div class="hero-content">
+        <h1 class="hero-title">Our Services</h1>
+        <p class="hero-subtitle">
+            Cutting-edge industrial solutions in automation, engineering, and infrastructure to empower your business.
+        </p>
+        <a href="#services" class="hero-btn">Explore Services</a>
+    </div>
+</section>
+
+
+ <!-- Un-Compromised Quality -->
+
+<section class="quality-section">
+  <div class="top-bar">
+    <h2>40+ Years of Un-Compromised Quality</h2>
+    <a href="#" class="inquiry-btn">Make an Inquiry ➜</a>
+  </div>
+
+  <div class="product-section">
+    <div class="product-category">
+      <h3>Elastics Bands</h3>
+      <div class="product-grid">
+        <div class="product-card reveal">
+          <img src="https://www.theblackcanvas.in/cdn/shop/files/coloured-elastic-bands_7666336f-ad3b-4b27-9f0a-fb0eb3cb9878.jpg?v=1708941484" alt="Elastic Band 1">
+        </div>
+        <div class="product-card reveal">
+          <img src="https://images-cdn.ubuy.co.in/633b1b2d1d7a6b0ed51f7567-elastic-bands-for-sewing-1-inch-wide.jpg" alt="Elastic Band 2">
+        </div>
+      </div>
+    </div>
+
+    <div class="product-category">
+      <h3>Superseal zippers for Water Ball</h3>
+      <div class="product-grid">
+        <div class="product-card reveal">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6GOLQ6GSN5F8g276tPSIGS_L4qq33THPfrQ&s" alt="Water Ball 1">
+        </div>
+        <div class="product-card reveal">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGL10cjQHI2RrGTGBNcwjbvJUu5zePDnnaZA&s" alt="Water Ball 2">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+ 
+ 
+ 
+
+
+
+   
+
+
+
+
+<!-- ===== Footer Start ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <!-- Company Info -->
+     <div class="footer-col company">
+  <h2 class="logo">Industra<span>Tech</span></h2>
+  <p>We deliver innovative industrial solutions and engineering excellence to enhance productivity and sustainability worldwide.</p>
+  <div class="social-links">
+    <a href="#"><i class="fab fa-facebook-f"></i></a>
+    <a href="#"><i class="fab fa-twitter"></i></a>
+    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+  </div>
+</div>
+
+
+      <!-- Quick Links -->
+      <div class="footer-col links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="About.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="Contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+
+      <!-- Contact Info -->
+      <div class="footer-col contact">
+        <h4>Contact Info</h4>
+        <ul>
+          <li><i class="fas fa-map-marker-alt"></i> Industrial Park, Mumbai, India</li>
+          <li><i class="fas fa-phone-alt"></i> +91 98765 43210</li>
+          <li><i class="fas fa-envelope"></i> info@industratech.com</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 <span>IndustraTech</span>. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+ 
+    
+
+
+let current = 0;
+function changeSlide() {
+  hero.classList.add('slide-change');
+  setTimeout(() => {
+    current = (current + 1) % images.length;
+    hero.style.backgroundImage = `url(${images[current]})`;
+  }, 500);
+  setTimeout(() => { hero.classList.remove('slide-change'); }, 1200);
+}
+setInterval(changeSlide, 5000);
+
+// Scroll Reveal Animation
+window.addEventListener("scroll", () => {
+  document.querySelectorAll(".reveal").forEach((el) => {
+    let windowHeight = window.innerHeight;
+    let elementTop = el.getBoundingClientRect().top;
+    if (elementTop < windowHeight - 100) el.classList.add("active");
+  });
+});
+// Header and Mobile Menu Script
+ 
+const header = document.getElementById('header');
+const menuToggle = document.getElementById('menu-toggle');
+const navMenu = document.getElementById('nav-menu');
+
+// Sticky Header on Scroll
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Mobile Menu Toggle
+menuToggle.addEventListener('click', () => {
+  menuToggle.classList.toggle('active');
+  navMenu.classList.toggle('open');
+});
+ 
+//Un-Compromised Quality
+
+
+
+window.addEventListener('scroll', reveal);
+
+function reveal() {
+  const reveals = document.querySelectorAll('.reveal');
+  for (let i = 0; i < reveals.length; i++) {
+    const windowHeight = window.innerHeight;
+    const revealTop = reveals[i].getBoundingClientRect().top;
+    const revealPoint = 100;
+
+    if (revealTop < windowHeight - revealPoint) {
+      reveals[i].classList.add('active');
+    } else {
+      reveals[i].classList.remove('active');
+    }
+  }
+}
+
+ 
+   
+
+
+
+     
+
+
+
+
+</script>
+
+</body>  
+</html 

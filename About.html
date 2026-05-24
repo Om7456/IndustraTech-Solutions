@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Industrial Company | Hero Section</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<style>
+ * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #0a0a0a;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* ==== Header Styles ==== */
+#header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #0a0f24;
+  color: #fff;
+  z-index: 1000;
+  transition: all 0.4s ease;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+#header.scrolled {
+  background: #ffffff;
+  color: #0a0f24;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+#header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 10%;
+  transition: all 0.4s ease;
+}
+.logo {
+  font-family: 'Poppins', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 1px;
+}
+.logo span {
+  color: #00b4d8;
+}
+#header.scrolled .logo {
+  color: #0a0f24;
+}
+#header.scrolled .logo span {
+  color: #0077b6;
+}
+
+/* ==== Navigation ==== */
+.nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+.nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+.nav ul li a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background: #00b4d8;
+  transition: 0.3s ease;
+}
+.nav ul li a:hover::after,
+.nav ul li a.active::after {
+  width: 100%;
+}
+#header.scrolled .nav ul li a {
+  color: #0a0f24;
+}
+
+/* ==== Mobile Menu ==== */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 6px;
+}
+.menu-toggle span {
+  width: 25px;
+  height: 3px;
+  background: #fff;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+#header.scrolled .menu-toggle span {
+  background: #0a0f24;
+}
+
+/* ==== Responsive ==== */
+@media (max-width: 900px) {
+  .nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: #0a0f24;
+    width: 220px;
+    height: 0;
+    overflow: hidden;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.4s ease;
+  }
+.nav.open {
+    height:186px;
+    padding: 15px 50px;;
+  }
+  .nav ul {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .menu-toggle {
+    display: flex;
+  }
+  .menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translateY(8px);
+  }
+  .menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translateY(-8px);
+  }
+}
+ 
+
+ 
+/* ========== ABOUT SECTION ========== */
+.about {
+  padding: 100px 5%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.about img {
+  width: 500px;
+  max-width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(255,180,0,0.2);
+  transform: translateX(-50px);
+  opacity: 0;
+  transition: all 1s ease;
+}
+
+.about .text {
+  flex: 1;
+  min-width: 300px;
+  padding: 20px;
+  transform: translateX(50px);
+  opacity: 0;
+  transition: all 1s ease;
+}
+
+.about.active img,
+.about.active .text {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.about h2 {
+  font-size: 2.2rem;
+  color: #ffb400;
+  margin-bottom: 15px;
+}
+
+.about p {
+  font-size: 1.1rem;
+  color: #010101;
+  line-height: 1.8;
+}
+
+/* ========== WHAT WE DO SECTION ========== */
+.services {
+  padding: 100px 5%;
+  background: #0a0a0a;
+  text-align: center;
+}
+
+.services h2 {
+  font-size: 2.4rem;
+  color: #ffb400;
+  margin-bottom: 50px;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s ease;
+}
+
+.services.active h2 {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.service-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+.card {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 10px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  opacity: 0;
+  transform: translateY(60px);
+}
+
+.services.active .card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 0 20px rgba(255,180,0,0.3);
+}
+
+.card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+  color: #ffb400;
+}
+
+.card p {
+  color: #ccc;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* ========== ANIMATIONS ========== */
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeBg {
+  from { opacity: 0; transform: scale(1.05); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes floatUp {
+  0% { opacity: 0; transform: translateY(60px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glowText {
+  0% { text-shadow: 0 0 5px #ffb400; }
+  100% { text-shadow: 0 0 20px #ffb400; }
+}
+
+@keyframes floatHero {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-10px); }
+}
+
+.hero-content {
+  animation: floatHero 6s ease-in-out infinite alternate;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container { flex-direction: column; }
+  .nav ul { gap: 15px; }
+  .hero-content h1 { font-size: 2rem; }
+  .hero-content p { font-size: 1rem; }
+  .about { flex-direction: column; text-align: center; }
+  .about img { margin-bottom: 30px; }
+}
+
+
+/* ====== TOP SECTION ====== */
+/* ====== TOP SECTION ====== */
+body {
+    background: #fdf9f9;
+    color: #030303;
+    overflow-x: hidden;
+}
+.section-container{
+  max-width:1200px;
+  margin:60px auto;
+  padding:20px;
+  opacity:0;
+  transform:translateY(40px);
+  transition:all .8s cubic-bezier(.22,.9,.38,1);
+}
+.section-container.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.top-row{
+  display:grid;
+  grid-template-columns:120px 1fr;
+  align-items:center;
+  gap:28px;
+  margin-bottom:28px;
+}
+
+/* Circle Logo */
+.circle-logo{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  background:linear-gradient(to bottom,#a6db86 50%,#2f4fa6 50%);
+  position:relative;
+}
+.circle-logo::before{
+  content:"";
+  position:absolute;
+  top:50%;
+  left:10%;
+  right:10%;
+  height:4px;
+  background:#fff;
+  transform:translateY(-50%);
+  box-shadow:0 10px #fff,0 -10px #fff;
+}
+
+.kicker{
+  color:var(--blue);
+  font-weight:700;
+  letter-spacing:.1em;
+  font-size:14px;
+  margin-bottom:10px;
+}
+.main-heading{
+  font-size:34px;
+  font-weight:600;
+  margin-bottom:12px;
+  line-height:1.2;
+}
+.read-more{
+  display:inline-block;
+  color:var(--blue);
+  text-decoration:none;
+  font-weight:600;
+  position:relative;
+}
+.read-more::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-2px;
+  height:2px;
+  width:0;
+  background:var(--blue);
+  transition:width .3s ease;
+}
+.read-more:hover::after{width:100%;}
+
+.separator{
+  height:1px;
+  background:linear-gradient(90deg,var(--green),transparent);
+  margin:24px 0 30px;
+}
+
+/* ====== MAIN GRID ====== */
+.grid{
+  display:grid;
+  grid-template-columns:320px 1fr;
+  gap:24px;
+  align-items:start;
+}
+.left-card{
+  background:var(--green);
+  border-radius:8px;
+  padding:40px 30px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 6px 18px rgba(0,0,0,0.06);
+  opacity:0;
+  transform:translateY(40px);
+  transition:all .8s ease;
+}
+.left-card.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+.left-card h3{
+  font-size:28px;
+  font-weight:600;
+  line-height:1.2;
+  text-align:center;
+}
+
+/* ====== AUTO SCROLLING CARDS ====== */
+.scroll-container{
+  overflow:hidden;
+  width:100%;
+}
+.items{
+  display:flex;
+  gap:24px;
+  animation:scroll 15s linear infinite;
+}
+@keyframes scroll{
+  0%{transform:translateX(0);}
+  100%{transform:translateX(-50%);}
+}
+
+.item{
+  background:#fff;
+  border-radius:10px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+  min-width:300px;
+  text-align:center;
+  padding:20px;
+  flex:0 0 30%;
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+.item:hover{
+  transform:translateY(-10px) scale(1.05);
+  box-shadow:0 20px 40px rgba(0,0,0,0.12);
+}
+.thumb{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:130px;
+  margin-bottom:18px;
+}
+.item a{
+  font-weight:700;
+  color:var(--blue);
+  text-decoration:none;
+  position:relative;
+  font-size:18px;
+}
+.item a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-3px;
+  width:0;
+  height:3px;
+  background:var(--blue);
+  transition:width .3s ease;
+}
+.item a:hover::after{width:100%;}
+
+/* SVG styling */
+.svg-ill{
+  width:140px;
+  opacity:.9;
+}
+
+/* Responsive */
+@media(max-width:980px){
+  .grid{grid-template-columns:1fr;}
+  .items{animation:scroll 20s linear infinite;}
+  .main-heading{font-size:28px;}
+  .left-card{padding:30px;}
+}
+@media(max-width:620px){
+  .top-row{grid-template-columns:80px 1fr;}
+  .circle-logo{width:80px;height:80px;}
+  .main-heading{font-size:24px;}
+}
+.thumb-img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+ .feature {
+      flex:1 1 250px;
+      padding:50px 25px;
+      transition:all 0.4s ease;
+      opacity:0;
+      transform:translateY(40px);
+      animation:fadeUp 1s forwards;
+    }
+
+    .feature img {
+      transition:transform 0.4s ease;
+    }
+
+    .feature:hover {
+      transform:translateY(-10px) scale(1.02);
+      box-shadow:0 12px 25px rgba(0,0,0,0.25);
+    }
+
+    .feature:hover img {
+      transform:scale(1.15) rotate(5deg);
+    }
+
+    /* Sequential fade-in animation */
+    @keyframes fadeUp {
+      0% { opacity:0; transform:translateY(40px); }
+      100% { opacity:1; transform:translateY(0); }
+    }
+
+    .feature:nth-child(1) { animation-delay:0.2s; }
+    .feature:nth-child(2) { animation-delay:0.4s; }
+    .feature:nth-child(3) { animation-delay:0.6s; }
+    .feature:nth-child(4) { animation-delay:0.8s; }
+
+
+    /* ===== Image Banner Section ===== */
+    .image-box {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .image-box img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .image-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 41, 75, 0.6);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      opacity: 0;
+      transform: scale(1.2);
+      transition: all 0.7s ease;
+      text-align: center;
+    }
+
+    .image-box:hover .image-overlay {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .image-overlay h3 {
+      font-size: 2.2rem;
+      margin-bottom: 5px;
+      letter-spacing: 1px;
+    }
+
+    .image-overlay p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+
+ #portfolio {
+      padding: 80px 20px;
+      background: #f8f9fa;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+      opacity: 0;
+      transform: translateX(120px);
+      transition: all 1s ease;
+    }
+
+    .section-title.active {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .section-title h2 {
+      font-size: 2.4rem;
+      color: #00294b;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #666;
+      font-size: 1.1rem;
+    }
+
+ 
+     
+
+/* ===== Footer Styling ===== */
+.footer {
+  background: #0a0a23;
+  color: #ccc;
+  padding: 70px 0 20px;
+  font-family: 'Poppins', sans-serif;
+}
+.footer .container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+}
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 40px;
+  margin-bottom: 30px;
+}
+
+/* Logo & About */
+.footer-col h2.logo {
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+}
+.footer-col h2.logo span {
+  color: #00b4d8;
+}
+.footer-col p {
+  margin-top: 15px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #aaa;
+}
+
+/* Social Icons */
+.social-links {
+  margin-top: 15px;
+}
+.social-links a {
+  display: inline-block;
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
+  border-radius: 50%;
+  background: #0077b6;
+  color: #fff;
+  margin-right: 8px;
+  text-align: center;
+  transition: 0.3s ease;
+}
+.social-links a:hover {
+  background: #00b4d8;
+  transform: translateY(-3px);
+}
+
+/* Links */
+.footer-col h4 {
+  font-size: 18px;
+  color: #fff;
+  margin-bottom: 20px;
+  font-weight: 600;
+  position: relative;
+}
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+.footer-col ul li {
+  margin: 10px 0;
+}
+.footer-col ul li a {
+  color: #ccc;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+.footer-col ul li a:hover {
+  color: #00b4d8;
+  padding-left: 5px;
+}
+
+ 
+
+</style>
+
+<body>
+
+<!-- ===== Header Start ===== -->
+<header id="header">
+  <div class="container">
+    <h1 class="logo">Industra<span>Tech</span></h1>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav-menu">
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="About.html">About</a></li>
+         <li><a href="services.html">Services</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Mobile Menu Icon -->
+    <div class="menu-toggle" id="menu-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</header>
+<!-- ===== Header End ===== -->
+
+
+ 
+
+  <!-- ABOUT SECTION -->
+  <section class="about reveal" id="about">
+    <img src="https://media.gettyimages.com/id/1210482970/photo/in-this-photo-taken-on-april-16-a-general-view-shows-the-indian-office-of-us-multinational.jpg?s=612x612&w=gi&k=20&c=0CS56BHi3vqABgaD3dtK4BkzcTC0iszWBrxLfZ-CG-Q=" alt="Factory">
+    <div class="text">
+      <h2>About Our Company</h2>
+      <p>
+        At IndustraTech, we are driven by innovation and engineering excellence. 
+        With decades of experience in manufacturing and industrial automation, 
+        we specialize in creating sustainable and efficient solutions tailored to 
+        meet the unique needs of our clients.
+      </p>
+    </div>
+  </section>
+
+ 
+  <!-- WHAT WE DO SECTION -->
+  <section class="section-container" id="section">
+
+    <!-- Top Section -->
+    <div class="top-row">
+      <div class="circle-logo"></div>
+      <div>
+        <div class="kicker">WHAT WE DO</div>
+        <h1 class="main-heading">
+          Subros is a market leader in designing and manufacturing of a wide range of thermal solutions in India
+        </h1>
+        <a href="#" class="read-more">Read More</a>
+      </div>
+    </div>
+
+    <div class="separator"></div>
+
+    <!-- Main Grid -->
+    <div class="grid">
+      <!-- Left Card -->
+      <div class="left-card" id="leftCard">
+        <h3>Thermal system<br>solutions for</h3>
+      </div>
+
+      <!-- Auto Scrolling Cards -->
+      <div class="scroll-container">
+        <div class="items">
+          <!-- Item 1 -->
+       <article class="item">
+               <div class="thumb">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeUSDIqw9HhGWFDG7yyfq0zmSgxxRj3GisVQ&s" alt="Passenger Vehicle" class="thumb-img">
+                </div>
+                 <a href="#">Passenger Vehicle</a>
+                </article>
+
+
+          <!-- Item 2 -->
+       <article class="item">
+               <div class="thumb">
+                <img src="https://content.jdmagicbox.com/comp/def_content_category/industrial-robotic-automation-dealers/360-f-1254152382-h7tffopwqqwzpixbygkuvd5rwt5xt9vs-industrial-robotic-automation-dealers-1-o3gxl-250.jpg" alt="Passenger Vehicle" class="thumb-img">
+                </div>
+                 <a href="#">Passenger Vehicle</a>
+                </article>
+
+          <!-- Item 3 -->
+         <article class="item">
+               <div class="thumb">
+                <img src="https://www.vendorlist.in/wp-content/uploads/2022/09/Manufacturing-Industries-in-Bengaluru.jpg.webp" alt="Passenger Vehicle" class="thumb-img">
+                </div>
+                 <a href="#">Passenger Vehicle</a>
+                </article>
+
+          <!-- Clone for seamless scroll -->
+       <article class="item">
+               <div class="thumb">
+                <img src="https://cdn-ilajkdd.nitrocdn.com/CFCJXhfiSzTqAgTvTONhpNQKyruYmLIw/assets/images/optimized/rev-5087c10/www.unseenera.com/wp-content/uploads/2025/03/Top-10-Industrial-Automation-Companies-in-Peenya2.webp" alt="Passenger Vehicle" class="thumb-img">
+                </div>
+                 <a href="#">Passenger Vehicle</a>
+                </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+<!-- ===== Company Key Features Section (with Hover & Animation) ===== -->
+<section class="features" style="display:flex; flex-wrap:wrap; gap:20px; padding:60px 5%; text-align:center;">
+ 
+ 
+
+  <div class="feature" style="background-color:#0077b6;">
+    <img src="https://img.icons8.com/ios-filled/60/ffffff/factory.png" alt="Modern Infrastructure" />
+    <h3 style="margin-top:15px; font-size:22px; font-weight:600;">Modern Infrastructure</h3>
+    <p style="margin-top:10px; font-size:15px; line-height:1.6;">
+      Equipped with state-of-the-art machinery and advanced technology for efficient production.
+    </p>
+  </div>
+
+  <div class="feature" style="background-color:#00b4d8;">
+    <img src="https://img.icons8.com/ios-filled/60/ffffff/maintenance.png" alt="Quality Assurance" />
+    <h3 style="margin-top:15px; font-size:22px; font-weight:600;">Quality Assurance</h3>
+    <p style="margin-top:10px; font-size:15px; line-height:1.6;">
+      We maintain global quality standards with regular inspection and precision testing.
+    </p>
+  </div>
+
+  <div class="feature" style="background-color:#007f5f;">
+    <img src="https://img.icons8.com/ios-filled/60/ffffff/worker-male.png" alt="Expert Workforce" />
+    <h3 style="margin-top:15px; font-size:22px; font-weight:600;">Expert Workforce</h3>
+    <p style="margin-top:10px; font-size:15px; line-height:1.6;">
+      Our experienced engineers and technicians ensure accuracy and innovation in every project.
+    </p>
+  </div>
+
+  <div class="feature" style="background-color:#ef233c;">
+    <img src="https://img.icons8.com/ios-filled/60/ffffff/truck.png" alt="Timely Delivery" />
+    <h3 style="margin-top:15px; font-size:22px; font-weight:600;">Timely Delivery</h3>
+    <p style="margin-top:10px; font-size:15px; line-height:1.6;">
+      We guarantee on-time delivery with a strong supply chain and reliable logistics support.
+    </p>
+  </div>
+
+</section>
+ 
+ 
+
+
+
+   
+
+
+
+
+<!-- ===== Footer Start ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <!-- Company Info -->
+     <div class="footer-col company">
+  <h2 class="logo">Industra<span>Tech</span></h2>
+  <p>We deliver innovative industrial solutions and engineering excellence to enhance productivity and sustainability worldwide.</p>
+  <div class="social-links">
+    <a href="#"><i class="fab fa-facebook-f"></i></a>
+    <a href="#"><i class="fab fa-twitter"></i></a>
+    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+  </div>
+</div>
+
+
+       <!-- Quick Links -->
+      <div class="footer-col links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="About.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="Contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+
+      <!-- Contact Info -->
+      <div class="footer-col contact">
+        <h4>Contact Info</h4>
+        <ul>
+          <li><i class="fas fa-map-marker-alt"></i> Industrial Park, Mumbai, India</li>
+          <li><i class="fas fa-phone-alt"></i> +91 98765 43210</li>
+          <li><i class="fas fa-envelope"></i> info@industratech.com</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 <span>IndustraTech</span>. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+
+let current = 0;
+function changeSlide() {
+  hero.classList.add('slide-change');
+  setTimeout(() => {
+    current = (current + 1) % images.length;
+    hero.style.backgroundImage = `url(${images[current]})`;
+  }, 500);
+  setTimeout(() => { hero.classList.remove('slide-change'); }, 1200);
+}
+setInterval(changeSlide, 5000);
+
+// Scroll Reveal Animation
+window.addEventListener("scroll", () => {
+  document.querySelectorAll(".reveal").forEach((el) => {
+    let windowHeight = window.innerHeight;
+    let elementTop = el.getBoundingClientRect().top;
+    if (elementTop < windowHeight - 100) el.classList.add("active");
+  });
+});
+// Header and Mobile Menu Script
+ 
+const header = document.getElementById('header');
+const menuToggle = document.getElementById('menu-toggle');
+const navMenu = document.getElementById('nav-menu');
+
+// Sticky Header on Scroll
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Mobile Menu Toggle
+menuToggle.addEventListener('click', () => {
+  menuToggle.classList.toggle('active');
+  navMenu.classList.toggle('open');
+});
+ 
+
+
+ 
+  // Scroll animation for cards
+  window.addEventListener("scroll", () => {
+    const cards = document.querySelectorAll(".card");
+    const windowHeight = window.innerHeight;
+    cards.forEach(card => {
+      const top = card.getBoundingClientRect().top;
+      if(top < windowHeight - 100){
+        card.style.opacity = "1";
+        card.style.transform = "translateY(0)";
+      }
+    });
+  });
+
+  // Hover effect
+  const allCards = document.querySelectorAll(".card");
+  allCards.forEach(card => {
+    card.addEventListener("mouseenter", () => {
+      card.style.transform = "translateY(-10px)";
+      card.style.boxShadow = "0 15px 30px rgba(0,0,0,0.2)";
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "translateY(0)";
+      card.style.boxShadow = "0 5px 20px rgba(0,0,0,0.1)";
+    });
+  });
+
+// Reveal on scroll animations 
+const section = document.getElementById('section');
+const leftCard = document.getElementById('leftCard');
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      section.classList.add('visible');
+      leftCard.classList.add('visible');
+    }
+  });
+},{threshold:0.3});
+observer.observe(section);
+
+
+  function revealOnScroll() {
+      const reveals = document.querySelectorAll(".portfolio-item, .reveal");
+      for (let i = 0; i < reveals.length; i++) {
+        const windowHeight = window.innerHeight;
+        const elementTop = reveals[i].getBoundingClientRect().top;
+        const revealPoint = 120;
+        if (elementTop < windowHeight - revealPoint) {
+          reveals[i].classList.add("active");
+          reveals[i].style.opacity = "1";
+          reveals[i].style.transform = "translateX(0)";
+        }
+      }
+    }
+
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+
+
+
+    //overloade section 
+
+
+
+    document.addEventListener("DOMContentLoaded", () => {
+  const counters = document.querySelectorAll('.counter');
+  const speed = 200; // lower is faster
+
+  const animateCounters = () => {
+    counters.forEach(counter => {
+      const updateCount = () => {
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText;
+        const increment = target / speed;
+
+        if (count < target) {
+          counter.innerText = Math.ceil(count + increment);
+          setTimeout(updateCount, 20);
+        } else {
+          counter.innerText = target;
+        }
+      };
+      updateCount();
+    });
+  };
+
+  // Animate only when visible
+  const observer = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      animateCounters();
+      observer.disconnect();
+    }
+  }, { threshold: 0.3 });
+
+  observer.observe(document.querySelector('.stats-section'));
+});
+
+
+
+
+//Un-Compromised Quality
+
+
+
+window.addEventListener('scroll', reveal);
+
+function reveal() {
+  const reveals = document.querySelectorAll('.reveal');
+  for (let i = 0; i < reveals.length; i++) {
+    const windowHeight = window.innerHeight;
+    const revealTop = reveals[i].getBoundingClientRect().top;
+    const revealPoint = 100;
+
+    if (revealTop < windowHeight - revealPoint) {
+      reveals[i].classList.add('active');
+    } else {
+      reveals[i].classList.remove('active');
+    }
+  }
+}
+
+
+
+
+
+</script>
+
+</body>  
+</html 
